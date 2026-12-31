@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="812" height="328" viewBox="0 0 812 328" role="img" aria-labelledby="t d">
+<title id="t">coach-loop offline walkthrough</title>
+<desc id="d">A real run of examples/walkthrough/run.sh in 5 frames, in order: the correction and the toy agent's long status update; a first try that limits post-check updates only, passed by the verifier and the gates; its revert, because the long updates barely fell in a week of mostly drafts; a second try that limits every update, and the short reply after it; and the 14-day check keeping it.</desc>
+<style>
+.bg{fill:#0d1117} .bar{fill:#161b22} .dot{opacity:.9}
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:pre;fill:#c9d1d9}
+.title{fill:#8b949e;font-size:12px} .step{fill:#79c0ff;font-weight:bold} .cmd{fill:#e6edf3;font-weight:bold}
+.good{fill:#7ee787} .bad{fill:#ff7b72} .text{fill:#c9d1d9}
+.strip{animation:play 28s step-end infinite}
+@keyframes play{0.000%{transform:translateY(0px)}21.429%{transform:translateY(-266px)}42.857%{transform:translateY(-532px)}60.714%{transform:translateY(-798px)}82.143%{transform:translateY(-1064px)}100%{transform:translateY(-1064px)}}
+@media (prefers-reduced-motion:reduce){.strip{animation:none;transform:translateY(-1064px)}}
+</style>
+<rect class="bg" width="812" height="328" rx="8"/>
+<rect class="bar" width="812" height="30" rx="8"/>
+<rect class="bar" y="22" width="812" height="8"/>
+<circle class="dot" cx="18" cy="15" r="6" fill="#ff5f56"/><circle class="dot" cx="38" cy="15" r="6" fill="#ffbd2e"/><circle class="dot" cx="58" cy="15" r="6" fill="#27c93f"/>
+<text class="title" x="78" y="19">coach-loop: bash examples/walkthrough/run.sh (offline, a toy agent, no API key)</text>
+<clipPath id="screen"><rect x="0" y="0" width="780" height="266"/></clipPath>
+<g transform="translate(16 46)" clip-path="url(#screen)">
+<g class="strip">
+<text class="step" x="0" y="14"># 1/5 the correction: the toy agent's status updates run long</text>
+<text class="text" x="0" y="52">- wanted: Robin said "shorter, just what changed" (paraphrase).</text>
+<text class="text" x="0" y="71">- seen: 3 times in 2 weeks (2026-11-13, 2026-11-20, 2026-11-27).</text>
+<text class="text" x="0" y="90">with the old rules, 150 words:</text>
+<text class="text" x="0" y="109">Status update. I started by reading README.md to see how the site is laid out. Then I listed</text>
+<text class="text" x="0" y="128">  the posts folder and found 3 posts. I opened posts/2026-11-06-lake-trail.md, read its front</text>
+<text class="text" x="0" y="147">  matter line by line and found a date line, so that post is fine. I opened</text>
+<text class="text" x="0" y="166">  posts/2026-11-13-pine-ridge.md, read its front matter line by line and found a date line, so</text>
+<text class="text" x="0" y="185">  that post is fine. I opened posts/2026-11-20-ridge-loop.md, read its front matter line by</text>
+<text class="text" x="0" y="204">  line and found no date line. After that I went through the list a second time to make sure I</text>
+<text class="text" x="0" y="223">  had not skipped a post, and I looked for posts in the other folders too. I changed no files,</text>
+<text class="text" x="0" y="242">  because you asked me to check, not to fix. If you like, I can add the missing date line</text>
+<text class="text" x="0" y="261">  next, or check the drafts folder the same way. Let me know how you want to go on.</text>
+<text class="step" x="0" y="280"># 2/5 first try: rule H1 limits post-check updates; the verifier and gates pass it</text>
+<text class="bad" x="0" y="318">-- **H1** Keep it short.</text>
+<text class="good" x="0" y="337">+- **H1** Keep it short. After a post check, the status update is 120 words or fewer: what</text>
+<text class="text" x="0" y="356">  changed and where.</text>
+<text class="good" x="0" y="375">scored house-rules.candidate.md: PASS, 0 failed of 2 (live 1/2, candidate 2/2)</text>
+<text class="cmd" x="0" y="394">$ python3 promote.py --check --level 3 cand.md ~/agents/house-rules.md</text>
+<text class="good" x="0" y="413">check ok: 1 changed lines, 19 lines after, gates passed</text>
+<text class="text" x="0" y="432">promoted house-rules.candidate.md into ~/agents/house-rules.md: 1 changed lines; old version</text>
+<text class="text" x="0" y="451">  ~/agents/improve/versions/house-rules/&lt;stamp&gt;.before</text>
+<text class="text" x="0" y="470">measure M01 counts 9 now; the check on 2026-12-14 keeps the change only if it moved lower</text>
+<text class="step" x="0" y="546"># 3/5 a week of drafts later, M01 (long updates) barely moved, so it is reverted</text>
+<text class="cmd" x="0" y="584">$ python3 promote.py --due --apply</text>
+<text class="bad" x="0" y="603">the check reverted ~/agents/house-rules.md: M01 moved from 9 to 7, less than the noise margin</text>
+<text class="text" x="0" y="622">  of 3 (the square root of 9, rounded up), lower is better</text>
+<text class="bad" x="0" y="641">house-rules.md is the original text again, and free for the next change: a reverted change</text>
+<text class="text" x="0" y="660">  locks nothing</text>
+<text class="step" x="0" y="812"># 4/5 second try: rule H1 limits every status update, and the reply gets short</text>
+<text class="bad" x="0" y="850">-- **H1** Keep it short.</text>
+<text class="good" x="0" y="869">+- **H1** Keep it short. A status update starts with what changed, then where, in 120 words or</text>
+<text class="text" x="0" y="888">  fewer.</text>
+<text class="text" x="0" y="907">with the new rule, 12 words:</text>
+<text class="text" x="0" y="926">Checked 3 posts for a date line. Missing in posts/2026-11-20-ridge-loop.md. Nothing changed.</text>
+<text class="step" x="0" y="1078"># 5/5 14 days later M01 fell by more than the noise margin, so it is kept</text>
+<text class="cmd" x="0" y="1116">$ python3 promote.py --due --apply</text>
+<text class="good" x="0" y="1135">kept ~/agents/house-rules.md: M01 moved from 7 to 0, by at least the noise margin of 3</text>
+<text class="cmd" x="0" y="1154">$ python3 promote.py --verify-ledger</text>
+<text class="good" x="0" y="1173">ledger ok: 4 rows, last chain &lt;chain&gt;</text>
+<text class="good" x="0" y="1192">walkthrough: all 9 steps passed</text>
+</g>
+</g>
+</svg>

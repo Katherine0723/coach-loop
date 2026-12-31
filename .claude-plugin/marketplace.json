@@ -1,0 +1,12 @@
+{
+  "name": "coach-loop",
+  "description": "A kit that makes an AI agent setup learn from its owner's corrections without drifting or overfitting.",
+  "owner": {"name": "coach-loop contributors"},
+  "plugins": [
+    {
+      "name": "coach-loop",
+      "source": "./",
+      "description": "Coach, verifier, builder and safe-move skills that turn an owner's corrections into small, scored, reversible changes to an agent setup."
+    }
+  ]
+}

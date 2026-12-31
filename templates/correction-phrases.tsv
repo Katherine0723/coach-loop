@@ -1,0 +1,111 @@
+# Correction phrases for find_corrections.py: one kind<TAB>phrase per line.
+# These are plain English seeds. Add your own: the words you really type when an agent gets it
+# wrong, in any language you work in (other languages welcome, and you need not translate these).
+# init.py copies this file into your improve home; edit that copy, and the kit's update never
+# touches it. Blank lines and lines that start with # are skipped. Case does not matter, and a
+# phrase matches whole words only. A phrase that starts with ^ matches only at the start of a turn
+# (^shorter, not "a shorter timeout"), after an optional lead word no, nope or nah ("no, shorter").
+# The ten kinds:
+# clarity duplicates language leftovers length look placement routing scope unfinished
+
+# clarity: the owner could not follow it
+clarity	confusing
+clarity	baffled
+clarity	makes no sense
+clarity	what do you mean
+clarity	too technical
+
+# duplicates: a second version, a backup, a stub or a parallel folder
+duplicates	two copies
+duplicates	duplicate files
+duplicates	another copy
+duplicates	keep just one
+duplicates	remove the backup
+
+# language: a requested language was dropped, or the reply came in the wrong one
+language	wrong language
+language	in French
+language	in German
+language	answer in my language
+language	switch back to
+
+# leftovers: scratch files, renders or temp output left lying around
+leftovers	temp files
+leftovers	stray files
+leftovers	scratch files
+leftovers	forgot to delete
+leftovers	delete the junk
+
+# length: too long, or more detail than asked for
+length	too verbose
+length	wall of text
+length	cut it down
+length	be brief
+length	be concise
+length	less detail
+length	^too long
+length	too wordy
+length	too much text
+length	way too long
+length	^shorter
+length	make it shorter
+length	keep it shorter
+length	one line is enough
+length	skip the recap
+
+# look: the result looks off
+look	looks bad
+look	looks off
+look	looks cheap
+look	cluttered
+look	misaligned
+
+# placement: a file in the wrong spot, too deep, hidden, or never handed over
+placement	wrong folder
+placement	wrong directory
+placement	where did you save
+placement	where did it go
+placement	not where I expected
+placement	buried too deep
+placement	wrong file
+
+# routing: the wrong skill, model, agent or path through the work
+routing	wrong model
+routing	wrong agent
+routing	use the script
+routing	not by hand
+routing	you should have used
+
+# scope: misread the ask, did more or less, or ignored an instruction
+scope	out of scope
+scope	don't touch
+scope	changed too much
+scope	leave it as is
+scope	stick to the plan
+scope	not what I asked
+scope	I only wanted
+scope	^I said
+scope	I asked for
+scope	I asked you to
+scope	I didn't want
+scope	I said not to
+scope	only touch
+scope	leave the rest alone
+scope	revert that
+scope	undo that
+
+# unfinished: reported done while still broken or incomplete
+unfinished	still failing
+unfinished	still not working
+unfinished	didn't work
+unfinished	not done yet
+unfinished	same problem
+unfinished	it still fails
+unfinished	same error
+unfinished	still red
+unfinished	still broken
+unfinished	you missed
+unfinished	you skipped
+unfinished	you didn't
+unfinished	you left
+unfinished	you said it was fixed

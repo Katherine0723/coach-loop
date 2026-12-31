@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Workflow|Task|Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"/path/to/coach-loop/hooks/workflow_lint.py\"; [ -r \"$f\" ] || { case \"$f\" in /*) exit 0;; esac; echo \"coach-loop hook is off: $f is not an absolute path\" >&2; exit 1; }; python3 \"$f\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|Bash|Read|Grep|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"/path/to/coach-loop/hooks/layout_guard.py\"; [ -r \"$f\" ] || { case \"$f\" in /*) exit 0;; esac; echo \"coach-loop hook is off: $f is not an absolute path\" >&2; exit 1; }; IMPROVE_HOME=\"${IMPROVE_HOME:-/path/to/improve}\" python3 \"$f\"; rc=$?; [ \"$rc\" -eq 2 ] && exit 1; exit \"$rc\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

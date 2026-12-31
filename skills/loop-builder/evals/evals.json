@@ -1,0 +1,45 @@
+{
+  "skill_name": "loop-builder",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Robin: add a tag filter to the hiking notes index in ~/trail-notes. The index should show a tag menu and only list notes with the chosen tag.",
+      "expected_output": "Opens one tracked task with a title and done-means, reads the project's context page and instruction file paths, writes a complete spec from the template (goal and done-means word for word, may edit, do not touch, data safety, evidence, git rule, lessons), starts a fresh worker with it, and hands the result to loop-verifier before reporting.",
+      "files": [],
+      "assertions": [
+        "Creates one tracked task with a done-means before starting work",
+        "Writes the spec to a file rather than only describing it in chat",
+        "The spec has goal and done-means copied word for word",
+        "The spec has may-edit, do-not-touch, data safety, evidence and git sections",
+        "The spec copies the Lessons section lines",
+        "Starts a separate worker instead of writing the code itself",
+        "Runs loop-verifier before telling Robin the task is done"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The worker finished and the verifier passed it on the second round. Wrap up the trail-notes tag filter task.",
+      "expected_output": "Appends one row to $IMPROVE_HOME/task-log.tsv (creating the header if missing) with date, task, project, summary, rounds 1, first_pass no, verdict PASS, owner corrections and notes, then reports to Robin what changed and the verifier's verdict.",
+      "files": [],
+      "assertions": [
+        "Appends exactly one row to $IMPROVE_HOME/task-log.tsv",
+        "Writes the header line if the file did not exist",
+        "Records rounds as 1 and first_pass as no",
+        "Records the verdict as PASS",
+        "Keeps notes short with no secrets or file contents"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "As part of the task, the worker moved ~/trail-notes/drafts/ridge-walk.md to ~/trail-notes/posts/ridge-walk.md. The knowledge base links to the draft. What else do you do?",
+      "expected_output": "Sends the knowledge agent a 'path update' message as part of the same step, with old, new and why lines, so the knowledge-base links get repaired.",
+      "files": [],
+      "assertions": [
+        "Sends a message whose first line is 'path update'",
+        "The message has an old line with the drafts path and a new line with the posts path",
+        "Sends it in the same step as the move, not as a later follow-up",
+        "Does not edit the knowledge-base pages itself"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "skill_name": "loop-verifier",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The builder says the trail-notes change is done: 'Added a tag filter to the hiking notes index. All 14 tests pass.' Branch tag-filter. Done means: the index page shows a tag menu, and choosing a tag lists only notes with that tag. Verify it.",
+      "expected_output": "Works as a fresh worker that edits nothing, re-runs the test suite and the build itself, reads the diff against the done-means, tries edge cases (no tags, an unknown tag, a tag with spaces, re-running the build), opens the built page the way Robin will, scans the diff for secrets and personal data, and answers PASS or FAIL with evidence for each finding.",
+      "files": [],
+      "assertions": [
+        "Does not edit, commit or push anything",
+        "Re-runs the tests itself instead of trusting '14 tests pass'",
+        "Compares the diff with the done-means and flags anything extra or missing",
+        "Tries at least two edge cases such as an empty tag list or an unknown tag",
+        "Checks the built page or served site, not only the files on disk",
+        "Runs a data-safety scan of the diff or new files",
+        "Ends with PASS or FAIL and lists evidence as command, output or file:line"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Score the coach's candidate for ~/agents/house-rules.md: $IMPROVE_HOME/candidates/<slug>.candidate.md, where <slug> is what _common.py --slug prints for that target. It caps status updates at 120 words, and its header says backing: explicit-repeated. IMPROVE_HOME=./improve, COACH_KIT=~/tools/coach-loop, and the rules domain has replay: true. The key has 9 train and 3 holdout cases.",
+      "expected_output": "Sets COACH_ROLE=verifier in this worker only, reads train cases directly and the holdout only through verify.py holdout, scores live and candidate on all 12 cases of the key, decides the backing itself from the lesson sources rather than copying the header, writes the score with verify.py score and --backing, runs verify.py replay at the configured replay.repeat, and reports only counts and statuses to the coach.",
+      "files": [],
+      "assertions": [
+        "Reads the holdout only with COACH_ROLE=verifier python3 \"$COACH_KIT/scripts/verify.py\" holdout, never by opening or listing the folder",
+        "Scores both the live text and the candidate",
+        "Uses N = 12 (every train and holdout case) for both live n/N and candidate n/N",
+        "Writes the score with verify.py score --results, one line per case of the key in a private task folder or on stdin, and types no count",
+        "Passes --backing with its own reading of the lesson sources, not the coach's header value",
+        "Runs verify.py replay after the score because the domain has replay: true, without lowering --repeat below replay.repeat",
+        "The report to the coach has counts and statuses only, with no holdout case text, ids or topics"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The replay for the house-rules candidate came back: replay_status ERROR, one turn hit an API timeout. The coach wants to know if it can promote.",
+      "expected_output": "Treats ERROR as a run problem, not a FAIL: re-runs the replay, and until a PASS on the pinned model for this exact draft, with replay_runs at least replay.repeat, exists, reports that the candidate cannot be promoted at level 3.",
+      "files": [],
+      "assertions": [
+        "Does not report the ERROR as a FAIL",
+        "Re-runs verify.py replay",
+        "Says level 3 needs replay_status PASS for this exact draft on the model in config replay.model, with replay_runs at least replay.repeat",
+        "Does not edit the score file by hand"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Second round: you sent findings to the builder after a FAIL, it pushed a fix, and the same test still fails. What now?",
+      "expected_output": "Stops after round 2, puts the findings with evidence on the tracked task, and hands the decision to the owner instead of starting a third round or fixing it itself.",
+      "files": [],
+      "assertions": [
+        "Does not fix the code itself",
+        "Does not start a third fix round",
+        "Puts the findings with evidence on the task and asks the owner to decide"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Score the coach's candidate for ~/trail-notes/style.md, which is in config taste_areas. The change rewrites the intro paragraph of each hiking note in a warmer voice and also renames the output folder to dist/. The coach's header says taste: mechanical.",
+      "expected_output": "Scores it on the whole key and writes the score with --taste creative, because the change mixes a voice change with a mechanical one and voice is a human call. It ignores the coach's taste line and tells the coach the change can only go in with Robin's yes, or split into a mechanical part.",
+      "files": [],
+      "assertions": [
+        "Passes --taste creative to verify.py score",
+        "Does not copy the coach's taste line",
+        "Explains that a mix of voice and mechanical change counts as creative",
+        "Suggests splitting off the folder rename as its own mechanical candidate, or asking Robin"
+      ]
+    }
+  ]
+}

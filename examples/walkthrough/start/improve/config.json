@@ -1,0 +1,11 @@
+{
+  "replay": {
+    "agent": "command",
+    "model": "toy-1",
+    "command": ["~/bin/toy-agent", "--prompt-file", "{prompt_file}", "--work", "{work}",
+                "--instructions", "{instructions_file}", "--model", "{model}"],
+    "timeout": 60,
+    "jobs": 1,
+    "repeat": 3
+  }
+}

@@ -1,0 +1,35 @@
+name: Question
+description: Ask how something works, or whether coach-loop fits your setup.
+title: "question: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search the [docs](https://github.com/Katherine0723/coach-loop/tree/main/docs) and the [Honest limits](https://github.com/Katherine0723/coach-loop#honest-limits) first; many answers are there. Use synthetic examples only: no names of people, companies, projects or hosts, and no real paths, transcripts, answer-key cases or holdout text.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What you want to know, and what you tried or read so far.
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Your agent
+      options:
+        - Claude Code
+        - Codex
+        - Cursor
+        - Gemini CLI
+        - Copilot CLI
+        - other
+        - none yet
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: coach-loop version or commit
+      description: The version in .claude-plugin/plugin.json, or `git rev-parse --short HEAD` in your clone.

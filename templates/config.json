@@ -1,0 +1,72 @@
+{
+  "domains": [
+    {
+      "name": "skills",
+      "match": [
+        "*/SKILL.md"
+      ],
+      "replay": true
+    },
+    {
+      "name": "folders",
+      "match": [
+        "*/layout-rules.md",
+        "*/.claude/rules/layout.md"
+      ],
+      "replay": true
+    },
+    {
+      "name": "rules",
+      "match": [
+        "*/AGENTS.md",
+        "*/CLAUDE.md",
+        "*/house-rules.md"
+      ],
+      "replay": true
+    }
+  ],
+  "default_domain": "rules",
+  "caps": {
+    "house-rules.md": {
+      "lines": 40,
+      "chars": 6000
+    },
+    "layout-rules.md": {
+      "lines": 25,
+      "chars": 4000
+    }
+  },
+  "max_changed_lines": 10,
+  "max_added_chars": 2000,
+  "one_change_per_days": 7,
+  "check_after_days": 14,
+  "protected_headings": "(?i)^#+ .*(never|guardrail|safety|privacy|secret|security)",
+  "owners": [],
+  "level3_never": [
+    "{home}/answer-key/*",
+    "*/skills/loop-verifier/*",
+    "*/skills/loop-coach/*",
+    "*/skills/loop-builder/*"
+  ],
+  "taste_areas": [],
+  "read_only": [
+    "{home}/answer-key"
+  ],
+  "path_fix_approval": "",
+  "deny_file": "",
+  "transcripts": [],
+  "holding": "~/.local/share/coach-loop/holding",
+  "role_env": "COACH_ROLE",
+  "guard_log": "~/.cache/coach-guard.tsv",
+  "replay": {
+    "agent": "claude",
+    "model": "",
+    "command": [],
+    "max_cases": 6,
+    "timeout": 600,
+    "max_turns": 25,
+    "jobs": 2,
+    "repeat": 3,
+    "pass_env": []
+  }
+}

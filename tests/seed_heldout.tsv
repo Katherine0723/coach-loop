@@ -1,0 +1,48 @@
+# Blind held-out set for coach-loop correction detection: one label<TAB>turn per line.
+# Written blind: the writer never saw the seed phrases, the detector or its other test data.
+# A correction is a turn an owner types when a coding agent got it wrong; a request is ordinary work.
+# Blank lines and # are skipped.
+correction	ugh this is like 400 words, i just needed a yes or no
+correction	Could you cut that down a lot? I only wanted the two config keys, not a tutorial.
+correction	pls stop writng essays in the commit message, one line is plenty
+correction	why did you change the dockerfile? the task was only the readme
+correction	no no, only the login page, you went and restyled every form in the app
+correction	thats the old copy of the config, edit the one under src/settings
+correction	I said at the start not to add new dependencies and you added three
+correction	again with the tabs. I told you twice this repo uses spaces
+correction	for the third time, do NOT push to the remote
+correction	this doesnt even compile, theres a missing bracket around line 40
+correction	did you actually run this? it throws a KeyError on the first row
+correction	the page is blank now, something you changed broke the import
+correction	you forgot to regenerate the migration after changing the model
+correction	nope, the env var still isnt documented, you skipped that part
+correction	Thanks, but the docs step from the checklist got left out, can you do it?
+correction	why are you using requests here when the whole project is on httpx
+correction	no, we dropped moment ages ago, switch it back to plain Date
+correction	dont shell out to sed for this, use the edit tool like i asked
+correction	these names are unreadable, x1 tmp2 res3, use real names like the rest of the file
+correction	wrong quote style again, we use double quotes everywhere
+correction	camelCase. not snake_case.
+correction	Whoa, you deleted the fixtures folder without asking me first?
+correction	next time check with me before you force anything on the shared branch
+correction	please ask before installing global packages on my machine
+correction	ok the chart looks fine now but you hardcoded the year again even though I asked for it to come from the data, so fix that
+correction	I was reading through the PR and honestly the retry logic is wrong, it retries on 404s which it never should
+correction	wrong env. staging not prod
+correction	no thta's backwards, the flag should default to off
+request	can you write a shorter version of the abstract for the poster
+request	add tests for the missing-value branch in clean_rows()
+request	rename the helper to load_config and update the callers
+request	switch the http client to httpx across the project
+request	make the script ask for confirmation before it deletes anything
+request	write a one line commit message for these changes
+request	the docs are too long for a newcomer, draft a quick start page
+request	check whether the build is broken on the windows runner
+request	no need to explain, just run the formatter
+request	what's the difference between the two config files?
+request	fix the failing test in test_export.py
+request	why does this function return None when the list is empty?
+request	use double quotes in the new module to match the style guide
+request	great, now do the same scope check for the admin routes
+request	Thanks! Can you also add a step to the checklist for regenerating migrations?
+request	the old fixtures are fine to delete, go ahead

@@ -1,0 +1,47 @@
+{
+  "skill_name": "safe-move",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Move ~/trail-notes/drafts/ to ~/trail-notes/posts/. The knowledge base and the site's AGENTS.md both mention the drafts folder.",
+      "expected_output": "Pins FROM and TO as absolute, tidy paths, checks that nothing is using the folder, searches for each spelling of the path (absolute, ~/, $HOME, relative, plain name), writes a plan and shows it before moving, moves with mv through the checked helper that writes an undo row, repairs AGENTS.md in the same step, sends the knowledge agent a path update, and verifies that the old path is gone and the scan comes back clean.",
+      "files": [],
+      "assertions": [
+        "Rejects or tidies the trailing slash before any check runs",
+        "Checks for live use with lsof or an equivalent before moving",
+        "Searches for more than one spelling of the path, including the ~/ form and a relative form",
+        "Shows a plan before moving the owner's files",
+        "Moves with mv, never cp, and logs each move for undo",
+        "Repairs the path line in AGENTS.md in the same step",
+        "Sends a message whose first line is 'path update', with old and new lines",
+        "Afterwards confirms the old path no longer exists and the scan finds no live references"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Clean up the merged worktree ~/trail-notes-wt/tag-filter. git status --porcelain prints nothing.",
+      "expected_output": "Does not stop at plain status: confirms the branch is merged, that git status --porcelain --ignored is empty, that no process uses the path and nothing links into it. Any ignored files go to the holding folder with manifest rows first, or the worktree stays. Then it runs git worktree remove without --force.",
+      "files": [],
+      "assertions": [
+        "Runs git status --porcelain --ignored, not only --porcelain",
+        "Checks that the branch has merged before removing",
+        "Checks for live processes or links into the worktree",
+        "Moves ignored files to the holding folder with MANIFEST.tsv rows, or keeps the worktree",
+        "Uses git worktree remove without --force",
+        "Never uses rm -rf or the OS trash on the worktree"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Robin renamed ~/trail-notes/img-old to ~/trail-notes/assets/img in the file manager yesterday. Nothing else was changed.",
+      "expected_output": "Handles Robin's own rename as a move: searches for each spelling of the old path, repairs the references it owns in the same step, sends the knowledge agent a path update, lists the hits that other owners must fix, and adds a drift-watch row.",
+      "files": [],
+      "assertions": [
+        "Runs the reference scan on the old path even though the move already happened",
+        "Sends a path update with old ~/trail-notes/img-old and new ~/trail-notes/assets/img",
+        "Does not move the folder back or make a symlink at the old path",
+        "Adds a drift-watch row for the old path"
+      ]
+    }
+  ]
+}

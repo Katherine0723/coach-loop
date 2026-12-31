@@ -1,0 +1,15 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Skill eval workspaces (skill-creator style); run them in a temp folder instead
+*-workspace/
+**/evals/results/
+
+# macOS
+.DS_Store
+
+# Your own improve home at the repo root (the default ./improve). Never commit it.
+/improve/

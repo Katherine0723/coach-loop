@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report
+    url: https://github.com/Katherine0723/coach-loop/security/advisories/new
+    about: A gate bypass that needs none of your own permissions, a privacy scan gap, a hook that blocks all work, or holdout text in output the coach reads. Report it privately through private vulnerability reporting.

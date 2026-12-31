@@ -1,0 +1,2 @@
+# Shell scripts and Python break with CRLF line endings (set: pipefail, python3\r).
+* text=auto eol=lf

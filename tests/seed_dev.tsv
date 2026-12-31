@@ -1,0 +1,54 @@
+# Development set for the seed phrases in templates/correction-phrases.tsv: one label<TAB>turn per line.
+# A correction is a turn an owner types when a coding agent got it wrong; a request is ordinary work.
+# The seeds added in the star round were chosen on this set only: a seed stays when it matches at least
+# one correction here and no request. The last 25 rows were formerly a held-out set; they have been seen
+# (and 5 seeds were first fitted to them), so they are dev rows now and measure nothing held out.
+# tests/test_find_corrections.py pins recall and false hits on this set. Blank lines and # are skipped.
+correction	no, too much text, bullet points only
+correction	you skipped the migration file
+correction	the CI is still red
+correction	that broke the login page
+correction	don't add new dependencies
+correction	you changed the public API, I didn't want that
+correction	stop renaming things
+correction	you left TODOs everywhere
+correction	wrong function, I meant parse_header
+correction	it still throws the same exception
+correction	nope, that's the old version of the file
+correction	why is there a new config file? remove it
+correction	I asked you to only fix the typo
+correction	you didn't update the docs
+correction	way too long, just the error
+request	add a flag for verbose output
+request	write a migration for the new column
+request	explain why the test is flaky
+request	rename the module to loader.py
+request	make the error message clearer for new users
+request	if the build passes, open a pull request
+request	show me the slowest tests
+# formerly held out, seen:
+correction	nah, way too wordy, give me the diff summary only
+correction	No, I asked for a one-line fix, not a refactor of the whole module
+correction	you missed the second call site in utils/parse.py
+correction	that's not what I asked, revert the formatting changes
+correction	please don't touch the lockfile
+correction	wrong file, the handler lives in api/routes.py
+correction	you left a debug print in the loop
+correction	nope, the test is still red
+correction	the build is still broken after your change
+correction	too verbose, skip the explanation and just show the command
+correction	No, keep it in the existing helper instead of a new class
+correction	you didn't run the linter before saying it was done
+correction	why did you rename the variables? put them back
+correction	stop rewriting my comments
+correction	Nope, that is the wrong branch, I wanted main
+request	add a unit test for the date parser
+request	can you explain how the cache invalidation works?
+request	now wire the new endpoint into the router
+request	looks good, commit it
+request	run the full suite and tell me the result
+request	use pathlib in the new script instead of os.path
+request	what does this regex match?
+request	great, next do the same for the export function
+request	Not sure yet, show me both options
+request	no rush, but please also update the changelog

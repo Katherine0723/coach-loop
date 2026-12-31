@@ -1,0 +1,31 @@
+name: Feature request
+description: A change you would like, with the problem it solves.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you tried to do, and where the kit got in the way. Paraphrase; leave out private data.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
+      description: The smallest change that would solve it. Say if it touches a gate, the holdout or a file format.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - promote.py and the gates
+        - the verifier, the score and the replay
+        - find_corrections.py and the coach
+        - install and upgrade
+        - docs
+        - other
+    validations:
+      required: true

@@ -1,0 +1,96 @@
+name: Bug report
+description: Something in coach-loop does not work as the docs say.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please use synthetic examples only: no personal data, real answer-key cases, holdout text, transcripts, keys, tokens or home paths. Write paths as `~/` or `/path/to/`.
+
+        A promote gate bypass that needs none of your own permissions, a privacy scan gap, a hook that blocks all work, or holdout text in output the coach reads is a security problem. Report it privately as described in SECURITY.md, not here. Ways past the guard's tripwire that use your own permissions are normal issues.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - promote.py (gates, revert, ledger)
+        - verify.py or answer_key.py
+        - replay
+        - hooks
+        - privacy scan
+        - skills
+        - init.py or templates
+        - walkthrough
+        - docs
+        - other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: coach-loop version or commit
+      description: The `version` in .claude-plugin/plugin.json, or the output of `git -C "$COACH_KIT" rev-parse --short HEAD`.
+      placeholder: 0.1.0 or a commit sha
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and version
+      description: The agent you ran it with, or "none" for the scripts alone.
+      placeholder: Claude Code 2.x, Codex, Cursor, Gemini CLI, none
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: OS
+      options:
+        - macOS
+        - Linux
+        - Windows (WSL2)
+        - other
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      placeholder: "3.12.1"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The smallest set of commands that shows the bug, ideally from a fresh `init.py --home` in a temp folder.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: "Include the one-line error, such as `promote: ...`, and the exit code."
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: Remove anything private before you paste.
+      render: text
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: My report holds no personal data, real answer-key cases, holdout text or secrets.
+          required: true

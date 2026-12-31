@@ -1,0 +1,114 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+# Every action is pinned to a full commit SHA, with its release tag in the comment.
+# There is no Dependabot: to update, look up the new tag's commit and edit both.
+
+# A newer push to the same branch or pull request cancels the run it replaces.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # macos-latest is arm64; setup-python's last arm64 build of 3.9 is 3.9.13, which it picks for "3.9".
+        # ubuntu-latest has no 3.9 build, so 3.9 on Linux runs on ubuntu-24.04.
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.9", "3.13"]
+        exclude:
+          - os: ubuntu-latest
+            python: "3.9"
+        include:
+          - os: ubuntu-24.04
+            python: "3.9"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests
+        run: HOME="$(mktemp -d)" python3 -m unittest discover -s tests -v
+      - name: Unit tests with an empty HOME and no other environment
+        # Catches tests that lean on the runner's HOME, TMPDIR or other variables.
+        run: env -i HOME="$(mktemp -d)" PATH="$PATH" python3 -m unittest discover -s tests
+
+  scan:
+    name: privacy scan (files and full history)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Set the repository variable PUBLISH_CHECK to 1 when you publish, so the
+      # placeholder owner must be replaced before CI passes.
+      PUBLISH_CHECK: ${{ vars.PUBLISH_CHECK }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Privacy scan
+        # --allow-noreply: web edits, PR test merges and bot commits carry GitHub's
+        # ID+name (or ID+name[bot]) noreply address, and a bot's sign-off trailer
+        # carries GitHub's support address; all of them are public on GitHub anyway.
+        run: python3 scripts/privacy_scan.py --history . --allow-noreply
+      - name: Placeholder owner check (only with PUBLISH_CHECK=1)
+        run: |
+          if [ "${PUBLISH_CHECK:-}" != "1" ]; then
+            echo "placeholder check: skipped (PUBLISH_CHECK is not 1)"
+            exit 0
+          fi
+          # Tracked files outside tests/. The pattern is split so this file does not match itself.
+          rc=0
+          git grep -nF "OWNER""/coach-loop" -- . ':(exclude)tests/' || rc=$?
+          if [ "$rc" -eq 0 ]; then
+            echo "placeholder check: replace the placeholder owner in the lines above" >&2
+            exit 1
+          elif [ "$rc" -ne 1 ]; then
+            echo "placeholder check: git grep failed (exit $rc)" >&2
+            exit 2
+          fi
+          echo "placeholder check: clean"
+
+  skills:
+    name: validate skills
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Validate skills
+        run: python3 scripts/validate_skills.py skills
+
+  lint:
+    name: walkthrough end to end
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Walkthrough
+        run: bash examples/walkthrough/run.sh
